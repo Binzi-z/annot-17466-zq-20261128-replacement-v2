@@ -1,0 +1,16 @@
+{
+  "name": "两路切换间同一物理页短暂暴露",
+  "aliases": [
+    { "id": "a-w",  "lane": 0, "gen": 1, "vlo": 0,  "vhi": 2,  "pbase": 100, "offset": 0 },
+    { "id": "a-w2", "lane": 0, "gen": 2, "vlo": 10, "vhi": 12, "pbase": 300, "offset": 0 },
+    { "id": "a-x",  "lane": 1, "gen": 1, "vlo": 50, "vhi": 51, "pbase": 100, "offset": 0 }
+  ],
+  "events": [
+    { "id": "m-w",      "kind": "map",        "lane": 0, "alias": "a-w",  "mode": "rw" },
+    { "id": "i-w",      "kind": "invalidate", "lane": 0, "alias": "a-w" },
+    { "id": "m-w2",     "kind": "map",        "lane": 0, "alias": "a-w2", "mode": "rw" },
+    { "id": "ext-sync", "kind": "barrier",    "lane": 2 },
+    { "id": "c-w",      "kind": "confirm",    "lane": 0, "alias": "a-w", "require": ["ext-sync"] },
+    { "id": "m-x",      "kind": "map",        "lane": 1, "alias": "a-x",  "mode": "rx" }
+  ]
+}
